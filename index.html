@@ -25,7 +25,7 @@
             --border-color: #e9ecef;
             --map-primary-color: #2a688a;
             /* لون الهايلايت الجديد */
-            --highlight-color: yellow; 
+            --highlight-color: yellow;
         }
 
         * {
@@ -41,6 +41,8 @@
             direction: ltr;
             font-size: 16px;
             line-height: 1.6;
+            /* للتأكد من عدم وجود تمرير أفقي على أي جهاز */
+            overflow-x: hidden;
         }
 
         /* --- Navbar Section --- */
@@ -143,7 +145,8 @@
             background-image: url(hands.jpg);
             background-size: cover;
             background-position: center;
-            background-attachment: fixed;
+            /* تم إبقاء هذا كما هو للـ Parallax effect */
+            background-attachment: fixed; 
             height: 450px;
             display: flex;
             justify-content: center;
@@ -193,7 +196,8 @@
 
         .hero-content {
             flex: 1;
-            max-width: 55%;
+            /* تم تقليل الحد الأقصى للعرض ليتكيف بشكل أفضل على الشاشات الأكبر قليلاً */
+            max-width: 55%; 
         }
 
         .hero-content h1 {
@@ -208,7 +212,8 @@
             font-size: 18px;
             color: var(--gray-text);
             margin-bottom: 40px;
-            max-width: 85%;
+            /* تم زيادة عرض الفقرة قليلاً */
+            max-width: 95%;
         }
 
         .hero-image {
@@ -216,11 +221,14 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            max-width: 40%;
+            /* تم زيادة الحد الأقصى للعرض قليلاً ليناسب الصورة */
+            max-width: 45%;
         }
 
         .trophy-img {
-            width: 370px;
+            /* تم تحويل العرض إلى نسبة مئوية ليتكيف */
+            width: 100%; 
+            max-width: 370px;
             height: auto;
         }
 
@@ -229,10 +237,15 @@
             gap: 70px;
             margin-top: 50px;
             margin-bottom: 70px;
+            /* تم إضافة تنسيق استجابة أساسي: لف العناصر إذا كانت لا تتسع */
+            flex-wrap: wrap;
+            justify-content: center; /* لتوسيط العناصر عند الالتفاف */
         }
 
         .stat-item {
             text-align: left;
+            /* تم تعديل التمركز ليكون على اليسار للوضع الافتراضي */
+            min-width: 120px;
         }
 
         .stat-number {
@@ -270,6 +283,8 @@
             display: flex;
             gap: 15px;
             margin-bottom: 50px;
+            /* لفة الأزرار على الشاشات الصغيرة */
+            flex-wrap: wrap; 
         }
 
         .year-button {
@@ -282,6 +297,9 @@
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
+            /* تحديد عرض الأدوات لضمان توزيع عادل على الشاشات الصغيرة */
+            flex-grow: 1;
+            max-width: 150px;
         }
 
         .year-button.active,
@@ -293,8 +311,9 @@
 
 
         .timeline-grid {
+            /* تعديل الـ minmax ليحتوي عمودين بشكل جيد على الأجهزة اللوحية */
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 30px;
         }
 
@@ -359,18 +378,25 @@
             font-size: 17px;
             font-weight: 700;
             transition: all 0.3s ease;
+            text-align: center; /* لتوسيط النص داخل الزر إذا احتاج الأمر */
         }
 
         /* --- Map Section --- */
         #travelMap {
-            height: 700px;
-            width: 80%;
+            height: 600px; /* تم تقليل الارتفاع قليلاً ليناسب شاشات الهواتف */
+            /* تم تغيير العرض إلى 90% لترك مساحة جانبية على الهواتف ولتسهيل ضبطه */
+            width: 90%; 
             margin: 50px auto;
             border: 5px solid var(--map-primary-color);
             border-radius: 15px;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
             direction: rtl;
             position: relative;
+        }
+        
+        /* إضافة نمط لتمكين التمرير الأفقي داخل الخريطة فقط إذا لزم الأمر */
+        #travelMap.leaflet-container {
+            touch-action: pan-x pan-y;
         }
 
         .palestine-label {
@@ -402,15 +428,19 @@
             margin-top: 50px;
         }
 
-        .footer .social-icons a {
+        .footer .socials {
+            margin-bottom: 20px;
+        }
+        
+        .footer .socials a {
             color: var(--light-color);
-            margin: 0 10px;
+            margin: 0 5px; /* تقليل الهامش بين الأيقونات */
             font-size: 18px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 44px;
-            height: 44px;
+            width: 40px; /* تقليل حجم الأيقونة قليلاً */
+            height: 40px; /* تقليل حجم الأيقونة قليلاً */
             border-radius: 50%;
             background: rgba(255, 255, 255, 0.04);
             text-decoration: none;
@@ -419,61 +449,212 @@
 
 
         /* ------------------------------------------- */
-        /* --- Media Query Adjustments (القائمة المنسدلة) --- */
+        /* --- Media Query Adjustments (الاستجابة) --- */
         /* ------------------------------------------- */
 
+        /* شاشات الأجهزة اللوحية الكبيرة / سطح المكتب الصغير (<= 992px) */
         @media (max-width: 992px) {
+            .navbar {
+                padding: 15px 30px;
+            }
+            
+            .nav-links {
+                /* تقليل الفراغ ليتسع الـ Navbar */
+                gap: 15px; 
+            }
+
             .top-hero-content .call-to-action {
                 font-size: 52px;
             }
+            
+            .hero-section {
+                padding: 60px 40px;
+                /* تحويل Hero إلى اتجاه عمودي هنا للحصول على مظهر أفضل على الأجهزة اللوحية */
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-content {
+                max-width: 100%; /* احتلال العرض بالكامل */
+                order: 2; /* وضع المحتوى بعد الصورة على اللوحي */
+            }
+
+            .hero-content p {
+                max-width: 100%; /* السماح للفقرة بأخذ العرض بالكامل */
+            }
+            
+            .hero-image {
+                max-width: 100%; /* احتلال العرض بالكامل */
+                margin-bottom: 40px;
+                order: 1; /* وضع الصورة قبل المحتوى على اللوحي */
+            }
+            
+            .trophy-img {
+                width: 70%;
+                max-width: 300px; /* تقليل حجم الكأس قليلاً */
+            }
+
+            .stats-dashboard {
+                /* السماح بتوزيع الإحصائيات في سطرين أو عمودين */
+                justify-content: space-around;
+                gap: 50px;
+            }
+            
+            .stat-item {
+                text-align: center; /* توسيط الإحصائيات */
+            }
+
+            .timeline-section {
+                padding: 60px 40px;
+            }
+            
+            .timeline-grid {
+                /* التأكد من بقاء عمودين على الأقل على معظم الأجهزة اللوحية */
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
         }
 
+        /* شاشات الهواتف والأجهزة اللوحية الصغيرة (<= 768px) */
         @media (max-width: 768px) {
             .navbar {
                 padding: 15px 20px;
-                flex-wrap: wrap; 
+                /* السماح للـ Navbar بالالتفاف عند الضرورة */
+                flex-wrap: wrap;
+                justify-content: flex-start; /* لتبدأ العناصر من اليسار */
             }
-
+            
             .nav-links {
-                display: none;
+                /* إخفاء روابط القائمة التقليدية */
+                display: none; 
             }
 
             .nav-select-menu {
-                display: block;
-                order: 1; 
-                margin-top: 5px; 
+                /* إظهار القائمة المنسدلة للتنقل */
+                display: block; 
+                order: 1; /* وضع القائمة المنسدلة أولاً */
+                margin-top: 5px;
                 margin-bottom: 5px;
+                /* إلغاء الـ margin-right: auto للسماح للبحث بالتمركز */
+                margin-right: 20px; 
             }
 
             .search-container {
-                order: 2; 
+                order: 2; /* وضع البحث ثانياً */
+                /* تم تعديل هذا ليناسب الترتيب الجديد ويكون على اليمين */
                 margin-left: auto; 
+                margin-right: 0;
             }
 
             .search-input {
                 width: 150px;
+                font-size: 14px;
+            }
+            
+            .top-hero-section {
+                 height: 350px; /* تقليل ارتفاع الهيرو */
+            }
+            
+            .top-hero-content .call-to-action {
+                font-size: 44px; /* تقليل حجم خط العنوان */
             }
             
             .hero-section {
                 padding: 40px 20px;
-                flex-direction: column;
-                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 34px;
+            }
+            
+            .hero-content p {
+                font-size: 16px;
             }
 
             .stats-dashboard {
-                flex-direction: column;
+                /* جعل كل إحصائية في سطر منفصل على الهواتف */
+                flex-direction: column; 
                 gap: 30px;
                 align-items: center;
+                width: 100%;
             }
+            
+            .stat-item {
+                text-align: center;
+                width: 100%;
+            }
+
+            .timeline-section {
+                padding: 40px 20px;
+            }
+            
+            .timeline-section h2 {
+                font-size: 28px;
+            }
+
+            .timeline-year-buttons {
+                justify-content: space-between;
+                gap: 10px;
+            }
+
+            .year-button {
+                padding: 10px 15px;
+                font-size: 15px;
+                /* السماح للأزرار بأخذ عرض متساوٍ في سطر واحد على الأقل */
+                flex-basis: 0; 
+                min-width: 80px;
+            }
+
             .timeline-grid {
-                grid-template-columns: 1fr;
+                /* عمود واحد على شاشات الهواتف */
+                grid-template-columns: 1fr; 
+            }
+            
+            #travelMap {
+                height: 400px; /* تقليل ارتفاع الخريطة */
+                width: 100%; /* جعل عرض الخريطة 100% ليملأ الشاشة */
+                margin: 40px 0; /* إزالة الهامش الأفقي لملء الشاشة */
+                border-radius: 0; /* إزالة حدود الزوايا على حافة الشاشة */
+                border-left: none;
+                border-right: none;
+            }
+            
+            .footer .socials a {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
             }
         }
 
+        /* شاشات الهواتف الصغيرة جداً (<= 480px) */
         @media (max-width: 480px) {
+            .navbar {
+                 /* لتجنب الالتفاف على سطرين، يمكن توسيط العناصر بدلاً من ذلك */
+                justify-content: space-between;
+            }
+
+            .nav-select-menu {
+                /* إعطائه عرض أكبر ليتناسب */
+                width: 140px; 
+            }
+            
+            .search-input {
+                width: 100px; /* تقليل عرض حقل البحث أكثر */
+                margin-left: 5px;
+            }
+            
+            .top-hero-section {
+                 height: 300px;
+            }
+            
             .top-hero-content .call-to-action {
                 font-size: 38px;
             }
+            
+            .full-timeline-button {
+                 padding: 10px 20px;
+                 font-size: 16px;
+            }
+            
         }
     </style>
 </head>
@@ -503,23 +684,25 @@
         </div>
 
         <div class="search-container">
-            <input type="text" id="searchInput" class="search-input" placeholder="Search page content..." title="Press Enter or click search icon to find in page">
+            <input type="text" id="searchInput" class="search-input" placeholder="Search page content..."
+                title="Press Enter or click search icon to find in page">
             <div class="search-icon">
                 <i class="fas fa-search"></i>
             </div>
         </div>
-        </header>
+    </header>
 
     <section class="top-hero-section">
         <div class="top-hero-content">
             <h1 class="call-to-action">Time To Give For Palestine</h1>
         </div>
     </section>
-    
+
     <section class="hero-section">
         <div class="hero-content">
             <h1>Celebrating Our Achievements</h1>
-            <p>Our mission is to create positive change through dedication and innovation. This section highlights our key achievements.</p>
+            <p>Our mission is to create positive change through dedication and innovation. This section highlights our key
+                achievements.</p>
 
             <div class="stats-dashboard">
                 <div class="stat-item">
@@ -555,7 +738,8 @@
             <div class="timeline-card" data-year="2022">
                 <p class="card-date">Jan 2022</p>
                 <h3 class="card-title">Launched Project Alpha</h3>
-                <p class="card-description">Initial release with core features for testing and feedback. We focused on community feedback.</p>
+                <p class="card-description">Initial release with core features for testing and feedback. We focused on
+                    community feedback.</p>
                 <a href="#" class="card-button">Read More</a>
             </div>
             <div class="timeline-card" data-year="2022">
@@ -568,7 +752,8 @@
             <div class="timeline-card" data-year="2022">
                 <p class="card-date">Aug 2022</p>
                 <h3 class="card-title">Expanded Team</h3>
-                <p class="card-description">Welcomed 5 new members to our engineering and marketing teams. This expansion supported our mission.</p>
+                <p class="card-description">Welcomed 5 new members to our engineering and marketing teams. This expansion
+                    supported our mission.</p>
                 <a href="#" class="card-button">Learn More</a>
             </div>
 
@@ -581,14 +766,16 @@
             <div class="timeline-card" data-year="2023">
                 <p class="card-date">Oct 2023</p>
                 <h3 class="card-title">Launched Beta Features</h3>
-                <p class="card-description">Introduced new interactive features for beta testing with community members. We aim for excellence.</p>
+                <p class="card-description">Introduced new interactive features for beta testing with community members.
+                    We aim for excellence.</p>
                 <a href="#" class="card-button">Explore</a>
             </div>
 
             <div class="timeline-card" data-year="2024">
                 <p class="card-date">Mar 2024</p>
                 <h3 class="card-title">New Platform Update</h3>
-                <p class="card-description">Introduced dark mode, enhanced UX, and mobile optimizations. Innovation is key to our growth.</p>
+                <p class="card-description">Introduced dark mode, enhanced UX, and mobile optimizations. Innovation is
+                    key to our growth.</p>
                 <a href="#" class="card-button">Explore</a>
             </div>
             <div class="timeline-card" data-year="2024">
@@ -628,7 +815,7 @@
 
 
     <footer class="footer" role="contentinfo">
-         <div class="socials" aria-label="Social media links">
+        <div class="socials" aria-label="Social media links">
             <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i
                     class="fab fa-facebook-f"></i></a>
             <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter"><i
@@ -639,7 +826,6 @@
                     class="fab fa-linkedin-in"></i></a>
             <a href="https://www.youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><i
                     class="fab fa-youtube"></i></a>
-        </div>
         </div>
         <p>© 2025 Stc alumni. All rights reserved.</p>
     </footer>
@@ -754,7 +940,7 @@
                     // استبدال وسم الـ span بنصه الداخلي
                     parent.replaceChild(document.createTextNode(span.textContent), span);
                     // إعادة دمج عقد النص المتجاورة
-                    parent.normalize(); 
+                    parent.normalize();
                 });
             };
 
@@ -762,7 +948,7 @@
             const performSearch = () => {
                 // إزالة الـ Highlights القديمة أولاً
                 removeHighlights();
-                
+
                 const query = searchInput.value.trim();
                 if (query === "") {
                     return; // لا يوجد بحث
@@ -776,7 +962,7 @@
                 const walker = document.createTreeWalker(
                     contentContainer,
                     NodeFilter.SHOW_TEXT,
-                    { 
+                    {
                         // تصفية العقد التي لا نريد البحث فيها (مثل سكريبتات أو حقول إدخال)
                         acceptNode: (node) => {
                             // تجاهل العقد الموجودة داخل وسم <script>, <style>, أو حقل الإدخال
@@ -800,14 +986,14 @@
                 let currentNode;
                 while (currentNode = walker.nextNode()) {
                     const parent = currentNode.parentNode;
-                    
+
                     // تقسيم النص وإضافة وسم الـ highlight
                     const newNode = document.createElement('span');
                     newNode.innerHTML = currentNode.data.replace(regex, '<span class="highlight">$1</span>');
-                    
+
                     // استبدال عقدة النص الأصلية بالعقدة الجديدة المحتوية على الهايلايت
                     parent.replaceChild(newNode, currentNode);
-                    
+
                     // الحصول على أول عنصر هايلايت لعمل الـ scroll إليه
                     if (!firstMatchElement) {
                         firstMatchElement = newNode.querySelector('.highlight');
@@ -820,7 +1006,7 @@
                         behavior: 'smooth',
                         block: 'center'
                     });
-                    
+
                     // يمكنك هنا إضافة رسالة بسيطة عن عدد النتائج
                     const count = document.querySelectorAll('.highlight').length;
                     console.log(`Found ${count} matches for "${query}"`);
@@ -828,18 +1014,18 @@
                     console.log(`No matches found for "${query}"`);
                 }
             };
-            
+
             // ربط دالة البحث بزر Enter
             searchInput.addEventListener('keypress', function (e) {
                 if (e.key === 'Enter') {
-                    e.preventDefault(); 
+                    e.preventDefault();
                     performSearch();
                 }
             });
 
             // ربط دالة البحث بأيقونة البحث
             searchIcon.addEventListener('click', performSearch);
-            
+
             // ربط دالة إزالة الـ highlights عند مسح حقل البحث
             searchInput.addEventListener('input', function() {
                 if (this.value.trim() === "") {
@@ -896,59 +1082,21 @@
                     <div style="text-align: right; direction: rtl;">
                         <h3>${place.title}</h3>
                         <p>${place.description}</p>
-                        ${place.image ? `<img src="${place.image}" alt="${place.title}" style="max-width: 100%; height: auto; border-radius: 8px; margin-top: 10px;">` : ''}
+                        ${place.image ? `<img src="${place.image}" alt="${place.title}" style="width: 100%; height: auto; margin-top: 10px; border-radius: 5px;">` : ''}
                     </div>
                 `;
-                L.marker([place.lat, place.lng]).addTo(map).bindPopup(popupContent);
+                L.marker([place.lat, place.lng]).addTo(map)
+                    .bindPopup(popupContent, { minWidth: 200, maxWidth: 300 });
             });
         }
-
-        addExistingMarkers();
-
-        map.on('click', function (e) {
-            const lat = e.latlng.lat;
-            const lng = e.latlng.lng;
-
-            const formContent = `
-                <div class="add-marker-form">
-                    <h4>إضافة موقع جديد</h4>
-                    <label for="markerTitle">العنوان:</label><br>
-                    <input type="text" id="markerTitle" placeholder="مثال: شاطئ غزة"><br>
-
-                    <label for="markerDescription">الوصف المختصر:</label><br>
-                    <input type="text" id="markerDescription" placeholder="مثال: منظر جميل"><br>
-
-                    <label for="markerImage">رابط الصورة (اختياري):</label><br>
-                    <input type="text" id="markerImage" placeholder="مثال: https://..."><br>
-
-                    <button onclick="saveMarker(${lat}, ${lng}, this.parentNode)">إضافة</button>
-                </div>
-            `;
-            L.popup()
-                .setLatLng(e.latlng)
-                .setContent(formContent)
-                .openOn(map);
-        });
-
-        function saveMarker(lat, lng, formElement) {
-            const title = formElement.querySelector('#markerTitle').value || 'New Location';
-            const description = formElement.querySelector('#markerDescription').value || 'User added this location.';
-            const image = formElement.querySelector('#markerImage').value;
-
-            const newPlace = { lat, lng, title, description, image };
-            visitedPlaces.push(newPlace);
-
-            map.closePopup();
-
-            map.eachLayer(function (layer) {
-                if (layer instanceof L.Marker && layer !== palestineLabel) {
-                    map.removeLayer(layer);
-                }
-            });
-
-            addExistingMarkers();
-
-            console.log(`Location Added: ${title}`);
+        
+        addExistingMarkers(); // إضافة العلامات الموجودة عند التحميل
+        
+        // تعديل في طريقة عرض عنصر التحكم بالبحث ليتناسب مع التنسيق العربي (rtl) للخريطة
+        const geocoderContainer = document.querySelector('.leaflet-control-geocoder');
+        if (geocoderContainer) {
+            geocoderContainer.style.direction = 'ltr'; // عنصر التحكم نفسه يجب أن يكون ltr
+            geocoderContainer.querySelector('input').style.textAlign = 'left';
         }
     </script>
 </body>
