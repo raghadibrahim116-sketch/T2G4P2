@@ -305,10 +305,15 @@
             font-size: 14px
         }
 
+        /* ---------------------------------- */
+        /* --- Media Queries (استجابة التصميم) --- */
+        /* ---------------------------------- */
+
+        /* شاشات الأجهزة اللوحية (Tablet) وما شابهها - من 901 بكسل إلى 1000 بكسل */
         @media (max-width:1000px) {
             .navbar {
                 justify-content: space-between;
-                /* ضمان توزيع العناصر في شاشات الجوال */
+                padding: 15px 20px; 
             }
 
             .nav-links {
@@ -331,13 +336,73 @@
             }
         }
 
+        /* شاشات الأجهزة اللوحية المتوسطة وأسفل (Tablet) - أقل من 900 بكسل */
         @media (max-width:900px) {
             .two-col {
-                grid-template-columns: 1fr
+                grid-template-columns: 1fr; 
             }
 
             .values {
-                flex-direction: column
+                flex-direction: column; 
+            }
+
+            .container {
+                padding: 0 15px; 
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+        }
+
+        /* شاشات الجوال الصغيرة (Mobile) - أقل من 600 بكسل */
+        @media (max-width:600px) {
+            /* **التعديلات هنا لجعلهما على سطر واحد**
+            - تم إزالة flex-direction: column; من .navbar 
+            - تم تعديل width لكل من قائمة التنقل والبحث ليأخذا تقريباً 50% من العرض.
+            */
+            .navbar {
+                flex-direction: row; /* التأكيد على العرض الأفقي */
+                justify-content: space-between; /* توزيع المساحة بينهما */
+                align-items: center; /* لمحاذاة العناصر عمودياً */
+                padding: 10px 15px;
+                flex-wrap: nowrap; /* منع التفاف العناصر لأسفل */
+            }
+
+            .nav-select-menu {
+                width: 50%; /* نصف العرض تقريباً لقائمة التنقل */
+                margin-bottom: 0;
+                margin-right: 5px;
+                order: 1;
+            }
+
+            .search-container {
+                width: 50%; /* نصف العرض تقريباً لحاوية البحث */
+                margin-top: 0;
+                margin-left: 0;
+                order: 2;
+            }
+
+            .search-input {
+                width: calc(100% - 30px); /* ليأخذ باقي عرض الحاوية (50%) */
+                margin-right: 0;
+            }
+            
+            .page-title h1 {
+                font-size: 32px;
+                padding-top: 10px;
+            }
+
+            .approach {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            }
+
+            .card {
+                padding: 20px;
+            }
+            
+            .cta {
+                padding: 40px 15px;
             }
         }
     </style>
@@ -374,7 +439,7 @@
                 <i class="fas fa-search"></i>
             </div>
         </div>
-        </header>
+    </header>
 
     <section class="page-title">
         <h1>About Us</h1>
