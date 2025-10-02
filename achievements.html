@@ -380,6 +380,46 @@
                 margin-bottom: 40px;
             }
         }
+        
+        @media (max-width: 600px) {
+            /* **التعديلات لجعلهما على سطر واحد** */
+            .navbar {
+                flex-direction: row; /* للتأكد من العرض الأفقي */
+                justify-content: space-between; /* لتوزيع المساحة بينهما */
+                align-items: center; 
+                padding: 10px 15px;
+                flex-wrap: nowrap; /* منع التفاف العناصر لأسفل */
+            }
+
+            .nav-select-menu {
+                width: 50%; /* نصف العرض تقريباً لقائمة التنقل */
+                margin-bottom: 0;
+                margin-right: 5px;
+                order: 1;
+            }
+
+            .search-container {
+                width: 45%; /* نصف العرض تقريباً لحاوية البحث */
+                margin-top: 0;
+                margin-left: 0;
+                order: 2;
+            }
+
+            .search-input {
+                width: calc(100% - 30px); /* ليأخذ باقي عرض الحاوية (45%) */
+                margin-right: 0;
+            }
+            /* نهاية التعديلات الجديدة */
+
+            .page-title h1 {
+                font-size: 28px;
+            }
+
+            .chart-container {
+                flex: 0 0 90%; /* جعل كل مخطط يأخذ سطرًا كاملاً على أصغر الشاشات */
+                margin-bottom: 20px;
+            }
+        }
     </style>
 </head>
 
